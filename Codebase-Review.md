@@ -31,17 +31,17 @@ Reviews have the following statuses:
 * Codebase submitter requests a review for a specific codebase release version
 * Review shows up in an admin / editor visible queue with the appropriate status
 * Review manager / admin selects a review in the New Review Requests queue and selects (one or more) candidate reviewer(s) to invite via customized form-letter email
-      * Candidate reviewers can be a Full CoMSES Member, any user that has published a model in the Model Library, or an outside individual not registered on the site. (All reviewers who accept the model review will gain full CoMSES member status if they do not already possess that status.)
-      * Search interface to find candidate reviewers (probably by tags related to a user, either via the profile or past codebase release submissions)
-      * Candidate reviewer listings should also show review metadata many times they've been invited, accepted, or declined to review.
-      * Outside candidates can be provided by entering their name and email address. If a non-registered user is invited to perform a review they are given a fast-track link that, if they accept the offer to review the model, registers them as a CoMSES member.
-      * If a user who has published a model in the Model Library who is not a full CoMSES member accepts the offer to review a model, that user is then registered as a full CoMSES member.
+* Candidate reviewers can be a Full CoMSES Member, any user that has published a model in the Model Library, or an outside individual not registered on the site. (All reviewers who accept the model review will gain full CoMSES member status if they do not already possess that status.)
+* Search interface to find candidate reviewers (probably by tags related to a user, either via the profile or past codebase release submissions)
+* Candidate reviewer listings should also show review metadata many times they've been invited, accepted, or declined to review.
+* Outside candidates can be provided by entering their name and email address. If a non-registered user is invited to perform a review they are given a fast-track link that, if they accept the offer to review the model, registers them as a CoMSES member.
+* If a user who has published a model in the Model Library who is not a full CoMSES member accepts the offer to review a model, that user is then registered as a full CoMSES member.
 * CoMSES Editor selects N candidates from the pool and clicks a button to send an email to them inviting them to review the model. The existing email templates are currently stored in the DB, accessible via admin/config/comses_settings/modelreviews/templates
 * The email invitation offers the candidate a choice to accept or decline the review. If the candidate reviewer declines the review, they can submit additional suggested reviewers (in a single textfield to be shown to the CoMSES Editor).
-      * If a candidate declines to review, the editor is notified to select a new candidate to invite
+* If a candidate declines to review, the editor is notified to select a new candidate to invite
 * Each reviewer is given `X` days to complete their review.
-      * A reminder email should be sent to a reviewer after `Y, Y<X` days to remind them to complete their review.
-      * As each reviewer submits their model review, an email is sent to the Editor Manager, informing them.
+* A reminder email should be sent to a reviewer after `Y, Y<X` days to remind them to complete their review.
+* As each reviewer submits their model review, an email is sent to the Editor Manager, informing them.
 * Once all N reviewers have completed their reviews, the Editor is notified that their attention is required on the case.
 * Editor reviews case and reviewer recommendations. He/she makes a determination on whether the model certification should be Reviewed, Declined, or Revise and Resubmit and notifies the author with relevant, curated review info.
 * If the review is determined to be “Reviewed”, Editor closes case, the model is flagged as peer reviewed, the Editor generates a DOI for the model, and an email is sent informing the author. 
@@ -49,15 +49,9 @@ Reviews have the following statuses:
 
 ####  Model Review Roles
 
-* all CoMSES Members
-      * from the Model Library Module
-      * Can submit models for review.
-* CoMSES Editor
-      * Manages an individual model review case
-      * Finds reviewers for the model
-* full CoMSES Members
-      * from the Model Library Module
-      * Serve as individual reviewers if they accept the model to review
+* all CoMSES Members can submit a codebase release version for review.
+* CoMSES Editor manages an individual model review case and finds reviewers for the model
+* full CoMSES Members can serve as individual reviewers if they accept the review (excepting the submitter of course)
 
 ###  Review configuration
 * Number of reviewers
