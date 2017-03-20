@@ -15,7 +15,7 @@ At the end, a final recommendation:
 2. Revise and resubmit
 3. Certify / accept
 
-####  Workflow
+##  Review statuses
 
 Reviews have the following statuses:
 
@@ -27,7 +27,7 @@ Reviews have the following statuses:
 6. The editor has the final say whether or not to accept the reviewer's recommendation and will manually change the status of the review to `Accepted, Denied, or Revise/Resubmit`
 7. If revise / resubmit, the author can make changes to their codebase version and then resubmit it for review, which brings it back to Step 1 (with the history of changes preserved).
 
-### Sample workflow
+## Sample workflow
 * Codebase submitter requests a review for a specific codebase release version
 * Review shows up in an admin / editor visible queue with the appropriate status
 * Review manager / admin selects a review in the New Review Requests queue and selects (one or more) candidate reviewer(s) to invite via customized form-letter email
@@ -47,7 +47,7 @@ Reviews have the following statuses:
 * If the review is determined to be “Reviewed”, Editor closes case, the model is flagged as peer reviewed, the Editor generates a DOI for the model, and an email is sent informing the author. 
 * If the review is determined to be “Declined”, the case is closed, and an email is sent to the author notifying them of the decision (NOTE: when will this ever happen?)
 
-####  Model Review Roles
+###  Review roles
 
 * all CoMSES Members can submit a codebase release version for review.
 * CoMSES Editor manages an individual model review case and finds reviewers for the model
