@@ -52,6 +52,8 @@ bundle exec ruby script/install_scripts/drupal_openabm.rb
 To Restore from Dump
 ====================
 
+Ensure that your current Discourse install has *allow restore* set to `true` (In Admin > Settings > Backup)
+
 ```
 ./launcher enter app
 
