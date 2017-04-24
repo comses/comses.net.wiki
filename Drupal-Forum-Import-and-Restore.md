@@ -1,0 +1,63 @@
+Forum Migration Instructions
+============================
+
+Create the comses network in Docker
+
+```
+docker network create comses
+```
+
+Ensure that your Discourse app install has this in your config (`container/app.yml`) file
+
+```
+docker_args:
+  - "--network=comses"
+  - "--link=oldopenabm_db_1:db"
+```
+
+Then recreate the container
+
+```
+./launcher destroy app
+./launcher start app
+```
+
+## Add the migration ruby script to the Discourse container
+
+```
+docker cp ../core.comses.net/django/drupal_migrator/disourse/drupal_openabm.rb app:/var/www/discourse/script/import_scripts/.
+```
+
+# Add the depdendencies for for MySQL
+
+```
+./launcher enter app
+
+# In the container
+apt-get update && apt-get install -y libmysqlclient-dev
+echo "gem 'mysql2'" >> Gemfile
+```
+
+## Install MySQL Ruby Gem and import data
+
+```
+docker exec -it -u discourse app /bin/bash
+
+## In the container
+cd /var/www/discourse
+bundle install --no-deployment --without test --without development --path vendor/bundle
+bundle exec ruby script/install_scripts/drupal_openabm.rb
+```
+
+To Restore from Dump
+====================
+
+```
+./launcher enter app
+
+# In the container
+cd script 
+
+# This will give a list of possible restore files. Then select one and run `discourse restore $RESTORE_FILE_NAME`
+discourse restore
+```
