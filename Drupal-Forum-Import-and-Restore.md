@@ -14,6 +14,14 @@ docker_args:
   - "--network=comses"
   - "--link=oldopenabm_db_1:db"
 ```
+Redis should also be exposed so that the expose section looks like
+
+```
+expose:
+  - "80:80"   # http
+  - "443:443" # https
+  - "6379:6379"
+```
 
 Then recreate the container
 
@@ -63,3 +71,8 @@ cd script
 # This will give a list of possible restore files. Then select one and run `discourse restore $RESTORE_FILE_NAME`
 discourse restore
 ```
+
+Forum localhost settings
+========================
+
+The container's `/etc/hosts` file should have localhost be the gateway (most likely 172.24.0.1). This is why Redis was exposed to the host previously. Without this change Discourse embedding will be able to create new topics.
