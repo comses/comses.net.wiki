@@ -54,7 +54,7 @@ docker exec -it -u discourse app /bin/bash
 ## In the container
 cd /var/www/discourse
 bundle install --no-deployment --without test --without development --path vendor/bundle
-bundle exec ruby script/install_scripts/drupal_openabm.rb
+bundle exec ruby script/import_scripts/drupal_openabm.rb
 ```
 
 To Restore from Dump
