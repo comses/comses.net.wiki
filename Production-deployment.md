@@ -1,3 +1,7 @@
+# Notes
+
+- Set docker location in `/etc/default/docker` to large volume mountpoint, e.g., `/mnt/docker` see https://github.com/moby/moby/issues/3127 for more details
+
 # Steps
 
 - checkout latest stable release from git
