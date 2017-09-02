@@ -1,6 +1,6 @@
 # Notes
 
-- Set docker location in `/etc/default/docker` to large volume mountpoint, e.g., `/mnt/docker` see https://github.com/moby/moby/issues/3127 for more details
+- Set docker location in `/etc/docker/daemon.json` to large volume mountpoint, e.g., `/mnt/docker` see https://github.com/moby/moby/issues/3127 for more details. 
 
 # Steps
 
