@@ -9,10 +9,12 @@ docker network create comses
 
 Ensure that your Discourse app install has this in your config (`container/app.yml`) file
 
+Docker
+
 ```
 docker_args:
   - "--network=comses"
-  - "--link=oldopenabm_db_1:db"
+  - "--link=$NAME_OF_DOCKER_OPENABM_DB_CONTAINER:db"
 ```
 Redis should also be exposed so that the expose section looks like
 
