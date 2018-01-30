@@ -16,6 +16,7 @@ docker_args:
   - "--network=comses"
   - "--link=$NAME_OF_DOCKER_OPENABM_DB_CONTAINER:db"
 ```
+
 Redis should also be exposed so that the expose section looks like
 
 ```
@@ -35,10 +36,13 @@ Then recreate the container
 ## Add the migration ruby script to the Discourse container
 
 ```
-docker cp ../core.comses.net/django/drupal_migrator/disourse/drupal_openabm.rb app:/var/www/discourse/script/import_scripts/.
+docker cp core.comses.net/django/drupal_migrator/disourse/drupal_openabm.rb app:/var/www/discourse/script/import_scripts/.
 ```
+assuming that you are in a directory where the `core.comses.net` repo is
 
 # Add the depdendencies for for MySQL
+
+In order to import data into Discourse we have add the `mysql2` ruby library and its dependencies. 
 
 ```
 ./launcher enter app
@@ -62,13 +66,14 @@ bundle exec ruby script/import_scripts/drupal_openabm.rb
 To Restore from Dump
 ====================
 
-Ensure that your current Discourse install has *allow restore* set to `true` (In Admin > Settings > Backup)
-
 ```
 ./launcher enter app
 
 # In the container
 cd script 
+
+# Enable restoring from a database dump
+discourse enable_restore
 
 # This will give a list of possible restore files. Then select one and run `discourse restore $RESTORE_FILE_NAME`
 discourse restore
