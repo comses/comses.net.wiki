@@ -55,6 +55,7 @@ echo "gem 'mysql2'" >> Gemfile
 ## Install MySQL Ruby Gem and import data
 
 ```
+# Exec into the container as the discourse user so that permissions on files are set properly
 docker exec -it -u discourse app /bin/bash
 
 ## In the container
