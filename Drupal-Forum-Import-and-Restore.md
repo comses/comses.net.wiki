@@ -48,8 +48,7 @@ In order to import data into Discourse we have add the `mysql2` ruby library and
 ./launcher enter app
 
 # In the container
-apt-get update && apt-get install -y libmysqlclient-dev
-echo "gem 'mysql2'" >> Gemfile
+apt-get update && apt-get install -y libmysqlclient-dev libsqlite3-dev
 ```
 
 ## Install MySQL Ruby Gem and import data
@@ -60,6 +59,7 @@ docker exec -it -u discourse app /bin/bash
 
 ## In the container
 cd /var/www/discourse
+export IMPORT=1 # this will include development gemfiles for mysql2 and other imports
 bundle install --no-deployment --without test --without development --path vendor/bundle
 bundle exec ruby script/import_scripts/drupal_openabm.rb
 ```
