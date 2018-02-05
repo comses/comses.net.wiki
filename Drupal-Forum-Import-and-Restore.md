@@ -40,15 +40,13 @@ docker cp core.comses.net/django/drupal_migrator/disourse/drupal_openabm.rb app:
 ```
 assuming that you are in a directory where the `core.comses.net` repo is
 
-# Add the depdendencies for for MySQL
+# Add system dependencies for IMPORT gems
 
-In order to import data into Discourse we have add the `mysql2` ruby library and its dependencies. 
-
+The discourse Gemfile includes an IMPORT environment variable feature toggle that also requires libsqlite3-dev and libmysqlclient-dev. 
 ```
 ./launcher enter app
-
 # In the container
-apt-get update && apt-get install -y libmysqlclient-dev libsqlite3-dev
+% apt-get update && apt-get install -y libmysqlclient-dev libsqlite3-dev
 ```
 
 ## Install MySQL Ruby Gem and import data
