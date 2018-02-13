@@ -36,9 +36,10 @@ Then recreate the container
 ## Add the migration ruby script to the Discourse container
 
 ```
-docker cp core.comses.net/django/drupal_migrator/disourse/drupal_openabm.rb app:/var/www/discourse/script/import_scripts/.
+
+docker cp deploy/discourse/drupal_openabm.rb app:/var/www/discourse/script/import_scripts/
 ```
-assuming that you are in a directory where the `core.comses.net` repo is
+assuming that you are in the root directory of the [docker-openabm](https://github.com/comses/docker-openabm) repo
 
 # Add system dependencies for IMPORT gems
 
