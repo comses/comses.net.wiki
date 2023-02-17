@@ -1,7 +1,7 @@
 
 ## Development Environment
 
-[VSCode](https://code.visualstudio.com/) is recommended as a primary editor/IDE for this project due to native plugin support for Vue/Typescript and Python/Django as well as collaboration tools like Live Share. Additionally, something like [pycharm](https://www.jetbrains.com/pycharm/) can be used as a more full-fledged IDE for Django development.
+[VSCode](https://code.visualstudio.com/) is recommended as a primary editor/IDE for this project due to native plugin support for Vue/Typescript and Python/Django as well as collaboration tools like Live Share. Optionally, something like [pycharm](https://www.jetbrains.com/pycharm/) can be used as a more full-fledged IDE for Django development if needed.
 
 ### Recommended VSCode Plugins
 
