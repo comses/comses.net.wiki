@@ -18,14 +18,14 @@ Python/Django:
 
 ### VSCode Plugin Setup
 
-With the project opened as a workspace in VSCode, Vetur will struggle to find `tsconfig.json`.
+With the project opened as a workspace in VSCode, Vetur may struggle to find `tsconfig.json`.
 
 To solve this add a file `vetur.config.js` to the project root:
 ```javascript
 module.exports = {
   projects: [
     {
-      root: "./client",
+      root: "./frontend",
       package: "./package.json",
       tsconfig: "./tsconfig.json"
     }
