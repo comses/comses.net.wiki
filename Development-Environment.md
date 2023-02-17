@@ -70,7 +70,7 @@ $ git config blame.ignoreRevsFile .git-blame-ignore-revs
 
 ## Installing Dependencies Locally
 
-Since Port of Mars uses docker to containerize the application, Python and JS dependencies will only exist inside the containers and you will encounter issues with unknown modules. 
+Since comses.net uses docker to containerize the application, Python and JS dependencies will only exist inside the containers and you will encounter issues with unknown modules. 
 
 VSCode has some support for developing within containers: https://code.visualstudio.com/docs/devcontainers/containers that you can customize so that library dependencies in your editor resolve properly.
 
