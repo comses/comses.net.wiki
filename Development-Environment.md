@@ -101,12 +101,10 @@ If you encounter a `permission denied` error, remove `node_modules/` and try aga
 
 #### Python dependencies
 
-First, install [Python 3](https://www.python.org/downloads/)
+First, install [Python 3](https://www.python.org/downloads/). Then create a new [virtual environment](https://docs.python.org/3/library/venv.html) for comses.net and activate it.
 
-Then install the project dependencies with `pip`:
+Then install the project dependencies with `pip` from the project root:
 
 ```bash
-$ cd comses.net # make sure you are in the project root
-$ pip3 install --user -r django/requirements.txt
 $ pip3 install --user -r django/requirements-dev.txt
 ```
