@@ -28,6 +28,10 @@ A wrapper for [`@vorms/useField`](https://vorms.mini-ghost.dev/api/use-field.htm
 
 A wrapper for [`@vorms/useForm`](https://vorms.mini-ghost.dev/api/use-form.html) that creates a form context and returns handler callbacks and reactive state for the entire form. Additionally, it handles validation by taking in a [yup](https://github.com/jquense/yup) schema.
 
+### Form Components
+
+A small library of reusable form input components are defined in `components/form/`. These can be used outside of a form context, but are intended to be used in conjunction with `useForm` and already register the field with `useField` in the setup function. To be used in a form context, the `name` prop should be given to match the field property name given to `useForm`.
+
 ## Requests API
 
 ### `useAxios`
